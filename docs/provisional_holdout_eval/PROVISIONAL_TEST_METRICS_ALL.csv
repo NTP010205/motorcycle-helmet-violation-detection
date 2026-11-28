@@ -1,0 +1,2 @@
+﻿slice,images,gt_bbox,precision_0_001,recall_0_001,map50,map50_95,pred_at_0_25,tp_0_25,fp_0_25,fn_0_25,heads_missed,fp_heads_iou_lt_0_1,no_helmet_to_helmet,rider_pillion_swaps
+SLICE_A_ALL_QA_PASS,149,668,0.4481,0.5067,0.4616,0.2546,664,390,274,278,144,21,20,49

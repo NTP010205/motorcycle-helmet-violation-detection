@@ -1,0 +1,6 @@
+# Install PyTorch CUDA build (cu126) or CPU build first; do not auto-upgrade torch/CUDA/ultralytics.
+# Canonical pinned dependency source for runtime & tracking:
+-r ../../release/exp4_pilot_c_final/requirements_release.txt
+openpyxl>=3.1,<4
+pytest>=8,<10
+pytest-subtests==0.15.0

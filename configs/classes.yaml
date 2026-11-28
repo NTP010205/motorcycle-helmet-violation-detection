@@ -1,0 +1,66 @@
+schema_version: 1
+dataset_version: UNVERIFIED
+# Set to aicity_2023_7 or aicity_2024_9 only after checking licensed metadata.
+active_profile: null
+profiles:
+  aicity_2023_7:
+    declared_original_ids: [1, 2, 3, 4, 5, 6, 7]
+    names:
+      0: motorbike
+      1: DHelmet
+      2: DNoHelmet
+      3: P1Helmet
+      4: P1NoHelmet
+      5: P2Helmet
+      6: P2NoHelmet
+    violation_classes: [DNoHelmet, P1NoHelmet, P2NoHelmet]
+  aicity_2024_9:
+    declared_original_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    names:
+      0: motorbike
+      1: DHelmet
+      2: DNoHelmet
+      3: P1Helmet
+      4: P1NoHelmet
+      5: P2Helmet
+      6: P2NoHelmet
+      7: P0Helmet
+      8: P0NoHelmet
+    violation_classes: [DNoHelmet, P1NoHelmet, P2NoHelmet, P0NoHelmet]
+  roboflow_helmet_v4_raw_10:
+    enabled: false
+    blocking_reason: "Raw IDs 0-4 and 5-9 both occur; numeric classes 0-4 require manual semantic verification."
+    source_ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    source_to_yolo: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
+    names:
+      0: "0"
+      1: "1"
+      2: "2"
+      3: "3"
+      4: "4"
+      5: motorcycle
+      6: pillion_helmet
+      7: pillion_no_helmet
+      8: rider_helmet
+      9: rider_no_helmet
+    violation_classes: [pillion_no_helmet, rider_no_helmet]
+  roboflow_helmet_v4_final_5:
+    enabled: false
+    blocking_reason: "Desired 5-class profile is blocked until raw classes 0-4 are identified and an explicit mapping is approved."
+    source_ids: [0, 1, 2, 3, 4]
+    source_to_yolo: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4}
+    names:
+      0: motorcycle
+      1: pillion_helmet
+      2: pillion_no_helmet
+      3: rider_helmet
+      4: rider_no_helmet
+    violation_classes: [pillion_no_helmet, rider_no_helmet]
+
+roboflow_helmet_v4:
+  source_url: https://universe.roboflow.com/santhoshs-workspace-j1f08/helmet-wcj4j/dataset/4
+  license_reported_by_export: CC BY 4.0
+  raw_profile: roboflow_helmet_v4_raw_10
+  desired_profile: roboflow_helmet_v4_final_5
+  mapping_status: REVIEW_REQUIRED_CASE_B
+

@@ -1,0 +1,15 @@
+# Verified runtime environment for EXP4 Pilot C inference & V29 demo
+# Python 3.12.2 | CUDA 12.6 (PyTorch cu126)
+# Install PyTorch CUDA build first if using GPU:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu126
+torch==2.6.0
+torchvision==0.21.0
+ultralytics==8.4.182
+streamlit==1.67.0
+av==17.1.0
+opencv-python==5.0.0.93
+numpy==2.5.4
+pandas==2.3.3
+pillow==13.0.0
+PyYAML==6.0.3
+lap==0.5.12

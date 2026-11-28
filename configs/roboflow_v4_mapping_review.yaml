@@ -1,0 +1,35 @@
+schema_version: 1
+dataset: roboflow_helmet_v4
+mapping_case: B
+mapping_verified: false
+allow_many_to_one: true
+reason: >-
+  PROPOSED ONLY. Targeted visual previews suggest that raw IDs 0-4 duplicate
+  the semantics named by raw IDs 5-9, but both groups occur in real labels.
+  The dataset owner must confirm this many-to-one merge before normalization.
+raw_to_final:
+  0: 0
+  1: 1
+  2: 2
+  3: 3
+  4: 4
+  5: 0
+  6: 1
+  7: 2
+  8: 3
+  9: 4
+final_names:
+  0: motorcycle
+  1: pillion_helmet
+  2: pillion_no_helmet
+  3: rider_helmet
+  4: rider_no_helmet
+evidence:
+  audit_report: reports/roboflow_v4_audit.json
+  class_table: reports/roboflow_v4_class_table.csv
+  preview_index: reports/roboflow_v4_previews/index.html
+  preview_note: Yellow boxes are the focus class; gray boxes are context.
+approval_instructions: >-
+  Review all ten contact sheets and representative source images. Change
+  mapping_verified to true only if IDs 0-4 are confirmed to have the proposed
+  semantics. Do not approve based on class order alone.

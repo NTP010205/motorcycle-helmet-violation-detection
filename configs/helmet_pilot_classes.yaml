@@ -1,0 +1,22 @@
+status: PILOT_ONLY_NOT_INTEGRATED
+source: https://osf.io/4pwj8/
+main_training_status: FROZEN_NO_GO
+
+classes:
+  0: motorcycle
+  1: pillion_helmet
+  2: pillion_no_helmet
+  3: rider_helmet
+  4: rider_no_helmet
+
+annotation_policy:
+  motorcycle: >-
+    Kiểm tra trực quan bbox nguồn HELMET. Không tự chấp nhận bbox toàn nhóm nếu
+    không phù hợp quy ước motorcycle của detector hiện tại.
+  rider_and_pillion: >-
+    Vẽ bbox vùng đầu nhất quán với Roboflow v4 sau khi xem ảnh thật; không suy
+    bbox từ bbox motorcycle.
+  driver: Chỉ gán khi có đủ bằng chứng người này điều khiển xe.
+  pillion: Cho phép nhiều người ngồi sau trên cùng xe; P0 không phải pillion.
+  insufficient_evidence: Bỏ trống annotation và ghi NEEDS_REVIEW.
+  approval: Mọi bbox cần annotator và reviewer; không tự đặt CONFIRMED.

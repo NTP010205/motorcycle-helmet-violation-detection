@@ -1,0 +1,23 @@
+# TV3: cấu hình liên kết cho API 5 lớp của TV1 Experimental V20.
+# Chỉnh ngưỡng sau khi kiểm tra các khung ảnh gán nhãn thủ công.
+motorcycle_label: motorcycle
+rider_labels:
+  rider_helmet: {role: driver, helmet: true}
+  rider_no_helmet: {role: driver, helmet: false}
+  pillion_helmet: {role: p1, helmet: true}
+  pillion_no_helmet: {role: p1, helmet: false}
+min_match_score: 0.36
+min_horizontal_overlap_ratio: 0.10
+max_horizontal_gap_bike_width: 0.16
+min_foot_y_relative_to_bike: -0.70
+max_foot_y_relative_to_bike: 1.05
+ambiguity_margin: 0.10
+review_confidence_low: 0.40
+review_confidence_high: 0.60
+head_crop_height_ratio: 0.42
+head_confirmation_min_conf: 0.75
+
+# TV3 V2: giảm hộp trùng sau detector (không can thiệp trọng số TV1)
+duplicate_bike_iou: 0.62
+duplicate_bike_conf_gap: 0.12
+duplicate_rider_iou: 0.62

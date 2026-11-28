@@ -1,0 +1,12 @@
+# Install a PyTorch build appropriate for the target CPU/GPU first:
+#   https://pytorch.org/get-started/locally/
+# For the full verified V29 Streamlit video demo + ByteTrack pinned set, use:
+#   pip install -r release/exp4_pilot_c_final/requirements_release.txt
+numpy>=1.24,<3
+opencv-python>=4.8,<5
+PyYAML>=6,<7
+pandas>=2,<3
+Pillow>=10,<13
+pytest>=8,<10
+ultralytics>=8.2,<9
+lap==0.5.12

@@ -1,0 +1,251 @@
+schema_version: 1
+dataset: roboflow_helmet_v4
+review_date: 2026-10-18
+raw_dataset_unchanged: true
+mapping_verified: false
+policy:
+  apply_only_status: APPROVED_FOR_PROCESSED
+  unresolved_entries_block_normalization: true
+  delete_requires_explicit_approval: true
+review_scope:
+  raw_ids_reviewed: [1, 3, 6, 8]
+  reviewed_annotations: 77
+  verified_keep: 54
+  approved_relabel: 11
+  proposed_delete: 4
+  needs_review: 8
+  notes: >-
+    ID 1 (4/4), ID 3 (29/29) và ID 6 (15/15) đã được xem toàn bộ.
+    ID 8 mới xem 29/2139 bbox theo mẫu có chủ đích, vì vậy không được suy rộng
+    số hợp lệ của ID 8 ra toàn bộ dataset.
+entries:
+  - split: train
+    filename: 01444_TN34AZ6593_ev_320454_tr_NVR154_CH3_1790493206954_2284_full_frame_jpg.rf.84da5161bdf074b2aef7d5cdcbc37860.jpg
+    label_filename: 01444_TN34AZ6593_ev_320454_tr_NVR154_CH3_1790493206954_2284_full_frame_jpg.rf.84da5161bdf074b2aef7d5cdcbc37860.txt
+    annotation_line: 4
+    original_annotation: "1 0.5953125 0.16226415094339622 0.240625 0.15849056603773584"
+    old_class: 1
+    new_class: 7
+    action: RELABEL_CLASS
+    reason: Khung bao quanh khăn trùm đầu của người ngồi sau, không thấy vỏ mũ bảo hiểm.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01463_TN56M5640_ev_58011_tr_NVR154_CH2_1790492302990_2170_full_frame_jpg.rf.bafae65adec6b81abb46aedba5ee767d.jpg
+    label_filename: 01463_TN56M5640_ev_58011_tr_NVR154_CH2_1790492302990_2170_full_frame_jpg.rf.bafae65adec6b81abb46aedba5ee767d.txt
+    annotation_line: 4
+    original_annotation: "1 0.5694444444444444 0.24593241551939926 0.2337962962962963 0.1414267834793492"
+    old_class: 1
+    new_class: 7
+    action: RELABEL_CLASS
+    reason: Khung bao quanh khăn/tóc của người ngồi sau, không phải mũ bảo hiểm.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: val
+    filename: 01023_TN34Y2386_ev_326295_tr_NVR154_CH3_1790563276707_2_full_frame_jpg.rf.42ddba49e4e81f148b870a54344e69b0.jpg
+    label_filename: 01023_TN34Y2386_ev_326295_tr_NVR154_CH3_1790563276707_2_full_frame_jpg.rf.42ddba49e4e81f148b870a54344e69b0.txt
+    annotation_line: 3
+    original_annotation: "1 0.4701492537313433 0.21978851963746224 0.22139303482587064 0.14652567975830816"
+    old_class: 1
+    new_class: 7
+    action: RELABEL_CLASS
+    reason: Người ngồi sau để đầu trần/tóc, không có mũ bảo hiểm.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 00796_TN88P5703_ev_56161_tr_NVR154_CH1_1790571583955_2039_full_frame_jpg.rf.d14ecf214c9b0b982646b7c11f0c88da.jpg
+    label_filename: 00796_TN88P5703_ev_56161_tr_NVR154_CH1_1790571583955_2039_full_frame_jpg.rf.d14ecf214c9b0b982646b7c11f0c88da.txt
+    annotation_line: 2
+    original_annotation: "6 0.5140388768898488 0.16496815286624203 0.27429805615550756 0.1592356687898089"
+    old_class: 6
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Bbox trên đầu trần của người lái duy nhất trên xe.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: NVR154_CH2_14245_1154_1785951405000_2026-08-05-17-36-45-UTC_background_tw02_motorcycle_conf77_jpg.rf.183c861cca72af8d1119c136420ff5a2.jpg
+    label_filename: NVR154_CH2_14245_1154_1785951405000_2026-08-05-17-36-45-UTC_background_tw02_motorcycle_conf77_jpg.rf.183c861cca72af8d1119c136420ff5a2.txt
+    annotation_line: 2
+    original_annotation: "6 0.38175942549371633 0.22706955530216646 0.293411131059246 0.14838084378563282"
+    old_class: 6
+    new_class: 8
+    action: RELABEL_CLASS
+    reason: Bbox bao quanh mũ của người lái phía trước, không phải người ngồi sau.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: NVR154_CH2_42065_TN30CA1827_1784900018000_2026-07-24-13-33-38-UTC_background_tw02_motorcycle_conf75_jpg.rf.a9616ac1d037a8912bfb9e2fcba087cf.jpg
+    label_filename: NVR154_CH2_42065_TN30CA1827_1784900018000_2026-07-24-13-33-38-UTC_background_tw02_motorcycle_conf75_jpg.rf.a9616ac1d037a8912bfb9e2fcba087cf.txt
+    annotation_line: 3
+    original_annotation: "6 0.3337349397590361 0.6764199655765921 0.2216867469879518 0.14802065404475043"
+    old_class: 6
+    new_class: null
+    action: PROPOSED_DELETE
+    reason: Bbox nằm trên đèn trước xe, không bao quanh đầu hoặc mũ bảo hiểm.
+    approval_status: NEEDS_USER_APPROVAL
+  - split: train
+    filename: NVR154_CH2_5245_KA02AB7984_1786014165000_2026-08-06-11-02-45-UTC_background_tw02_motorcycle_conf87_jpg.rf.de22b0ee5de45464216fc1f98814aa11.jpg
+    label_filename: NVR154_CH2_5245_KA02AB7984_1786014165000_2026-08-06-11-02-45-UTC_background_tw02_motorcycle_conf87_jpg.rf.de22b0ee5de45464216fc1f98814aa11.txt
+    annotation_line: 3
+    original_annotation: "6 0.13943661971830987 0.1908713692946058 0.27887323943661974 0.14384508990318118"
+    old_class: 6
+    new_class: null
+    action: PROPOSED_DELETE
+    reason: Bbox nằm trên vùng yên/xe bị cắt mép, không có đầu hoặc mũ tương ứng.
+    approval_status: NEEDS_USER_APPROVAL
+  - split: train
+    filename: NVR154_CH2_6439_TN88K2973_1786017634000_2026-08-06-12-00-34-UTC_background_tw02_motorcycle_conf60_jpg.rf.5d23a9a6aaf7174983c2cfac7a2168f7.jpg
+    label_filename: NVR154_CH2_6439_TN88K2973_1786017634000_2026-08-06-12-00-34-UTC_background_tw02_motorcycle_conf60_jpg.rf.5d23a9a6aaf7174983c2cfac7a2168f7.txt
+    annotation_line: 2
+    original_annotation: "6 0.3273972602739726 0.07880910683012259 0.26575342465753427 0.15761821366024517"
+    old_class: 6
+    new_class: 7
+    action: RELABEL_CLASS
+    reason: Bbox trên tóc của người ngồi sau, không thấy mũ bảo hiểm.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01003_TN28AP5917_ev_326393_tr_NVR154_CH3_1790563934664_156_full_frame_jpg.rf.a50c6f39e27233cf7b99753eb048cad6.jpg
+    label_filename: 01003_TN28AP5917_ev_326393_tr_NVR154_CH3_1790563934664_156_full_frame_jpg.rf.a50c6f39e27233cf7b99753eb048cad6.txt
+    annotation_line: 4
+    original_annotation: "3 0.45524691358024694 0.1672158154859967 0.23148148148148148 0.1614497528830313"
+    old_class: 3
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Người lái đội khăn vải, không có mũ bảo hiểm cứng.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01074_TN88A2991_ev_63305_tr_NVR154_CH2_1790510584413_4513_full_frame_jpg.rf.d27dc236752d7ed6ed575d8a6741a0af.jpg
+    label_filename: 01074_TN88A2991_ev_63305_tr_NVR154_CH2_1790510584413_4513_full_frame_jpg.rf.d27dc236752d7ed6ed575d8a6741a0af.txt
+    annotation_line: 3
+    original_annotation: "3 0.8318713450292398 0.8904320987654321 0.3304093567251462 0.19753086419753085"
+    old_class: 3
+    new_class: null
+    action: NEEDS_REVIEW
+    reason: Bbox chỉ thấy một phần mũ/người ở mép dưới; chưa xác định chắc vai trò rider hay pillion.
+    approval_status: NEEDS_REVIEW
+  - split: train
+    filename: 01102_TN88U8110_ev_48697_tr_NVR154_CH1_1790508429863_4289_full_frame_jpg.rf.8747d2e7e9c71ef7943b285cf7257aab.jpg
+    label_filename: 01102_TN88U8110_ev_48697_tr_NVR154_CH1_1790508429863_4289_full_frame_jpg.rf.8747d2e7e9c71ef7943b285cf7257aab.txt
+    annotation_line: 4
+    original_annotation: "3 0.5377049180327869 0.13920454545454544 0.3081967213114754 0.13210227272727273"
+    old_class: 3
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Bbox trên đầu trần của người lái.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01135_TN47BU9237_ev_62145_tr_NVR154_CH2_1790506692659_4088_full_frame_jpg.rf.69317cb646d1cd17b609efddcd283de9.jpg
+    label_filename: 01135_TN47BU9237_ev_62145_tr_NVR154_CH2_1790506692659_4088_full_frame_jpg.rf.69317cb646d1cd17b609efddcd283de9.txt
+    annotation_line: 6
+    original_annotation: "3 0.14898989898989898 0.7217741935483871 0.29797979797979796 0.16129032258064516"
+    old_class: 3
+    new_class: null
+    action: NEEDS_REVIEW
+    reason: Bbox thuộc đối tượng bị cắt mạnh ở mép trái; không đủ ngữ cảnh xác nhận vai trò.
+    approval_status: NEEDS_REVIEW
+  - split: train
+    filename: 01322_TN8C2772_ev_321569_tr_NVR154_CH3_1790498610533_2992_full_frame_jpg.rf.c113afd182b5ee4af668b3c2eef08fa9.jpg
+    label_filename: 01322_TN8C2772_ev_321569_tr_NVR154_CH3_1790498610533_2992_full_frame_jpg.rf.c113afd182b5ee4af668b3c2eef08fa9.txt
+    annotation_line: 2
+    original_annotation: "3 0.5285714285714286 0.16148648648648647 0.34 0.1581081081081081"
+    old_class: 3
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Bbox trên tóc/đầu trần của người lái duy nhất.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01381_TN07CE3954_ev_45731_tr_NVR154_CH1_1790496397667_2668_full_frame_jpg.rf.ad1d76f99bdd1caa84a73479f0560f60.jpg
+    label_filename: 01381_TN07CE3954_ev_45731_tr_NVR154_CH1_1790496397667_2668_full_frame_jpg.rf.ad1d76f99bdd1caa84a73479f0560f60.txt
+    annotation_line: 3
+    original_annotation: "3 0.5248618784530387 0.16868798235942667 0.19337016574585636 0.11797133406835722"
+    old_class: 3
+    new_class: null
+    action: NEEDS_REVIEW
+    reason: Bbox nằm trên tóc nhưng vai trò người trong cảnh hai người chưa đủ chắc để chọn ID 7 hay 9.
+    approval_status: NEEDS_REVIEW
+  - split: train
+    filename: 01512_TN30918_ev_319591_tr_NVR154_CH3_1790488692971_1798_full_frame_jpg.rf.b052ec624237f8fbba480085aa7ba769.jpg
+    label_filename: 01512_TN30918_ev_319591_tr_NVR154_CH3_1790488692971_1798_full_frame_jpg.rf.b052ec624237f8fbba480085aa7ba769.txt
+    annotation_line: 3
+    original_annotation: "3 0.5363408521303258 0.16184971098265896 0.23558897243107768 0.14017341040462428"
+    old_class: 3
+    new_class: null
+    action: NEEDS_REVIEW
+    reason: Bbox trên tóc/khăn của người phía sau; cần xác nhận vai trò trước khi relabel.
+    approval_status: NEEDS_REVIEW
+  - split: train
+    filename: 01595_TN88A152_ev_56251_tr_NVR154_CH2_1790485719460_1387_full_frame_jpg.rf.af70a79f0739ef64f5f32ed893aa3846.jpg
+    label_filename: 01595_TN88A152_ev_56251_tr_NVR154_CH2_1790485719460_1387_full_frame_jpg.rf.af70a79f0739ef64f5f32ed893aa3846.txt
+    annotation_line: 2
+    original_annotation: "3 0.5498533724340176 0.12421875 0.22287390029325513 0.140625"
+    old_class: 3
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Bbox trên tóc/đầu trần của người lái duy nhất.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01870_TN86J0765_ev_46367_tr_NVR154_CH2_1790424148833_6280_full_frame_jpg.rf.900f679bcacd8dccaa122906aad2e2a1.jpg
+    label_filename: 01870_TN86J0765_ev_46367_tr_NVR154_CH2_1790424148833_6280_full_frame_jpg.rf.900f679bcacd8dccaa122906aad2e2a1.txt
+    annotation_line: 3
+    original_annotation: "3 0.6351102941176471 0.9368811881188119 0.3382352941176471 0.12623762376237624"
+    old_class: 3
+    new_class: null
+    action: NEEDS_REVIEW
+    reason: Chỉ thấy phần trên của đối tượng ở mép dưới; thiếu ngữ cảnh vai trò và hình học đầy đủ.
+    approval_status: NEEDS_REVIEW
+  - split: val
+    filename: 01388_TN88E7671_ev_59240_tr_NVR154_CH2_1790496204229_2636_full_frame_jpg.rf.79d4042af231628fb3c9c95ce1a8fdb4.jpg
+    label_filename: 01388_TN88E7671_ev_59240_tr_NVR154_CH2_1790496204229_2636_full_frame_jpg.rf.79d4042af231628fb3c9c95ce1a8fdb4.txt
+    annotation_line: 3
+    original_annotation: "3 0.11442006269592477 0.01828410689170183 0.22884012539184953 0.03656821378340366"
+    old_class: 3
+    new_class: null
+    action: NEEDS_REVIEW
+    reason: Bbox gần như nằm ngoài mép trên; không đủ đối tượng để xác minh class/role.
+    approval_status: NEEDS_REVIEW
+  - split: test
+    filename: 01351_TN28AP6677_ev_59515_tr_NVR154_CH2_1790497400793_2812_full_frame_jpg.rf.a6168fbbb80921b31cb747f4efecd83d.jpg
+    label_filename: 01351_TN28AP6677_ev_59515_tr_NVR154_CH2_1790497400793_2812_full_frame_jpg.rf.a6168fbbb80921b31cb747f4efecd83d.txt
+    annotation_line: 4
+    original_annotation: "3 0.8766756032171582 0.9742744063324539 0.24664879356568364 0.051451187335092345"
+    old_class: 3
+    new_class: null
+    action: NEEDS_REVIEW
+    reason: Chỉ thấy một lát nhỏ ở mép dưới; chưa đủ bằng chứng đó là mũ của rider.
+    approval_status: NEEDS_REVIEW
+  - split: train
+    filename: 20260913_101006_TN47BD0601_NO_HELMET_ev_44561_tr_NVR154_CH1_1789274807850_1033_thumbnail_jpg.rf.17d603e76d0bc1ea31cec4095ec7f12e.jpg
+    label_filename: 20260913_101006_TN47BD0601_NO_HELMET_ev_44561_tr_NVR154_CH1_1789274807850_1033_thumbnail_jpg.rf.17d603e76d0bc1ea31cec4095ec7f12e.txt
+    annotation_line: 2
+    original_annotation: "8 0.5266133333333333 0.15948979591836734 0.2587466666666667 0.13103316326530612"
+    old_class: 8
+    new_class: null
+    action: NEEDS_REVIEW
+    reason: Có mũ thật nhưng cảnh nhiều người làm vai trò rider/pillion chưa đủ chắc.
+    approval_status: NEEDS_REVIEW
+  - split: train
+    filename: NVR154_CH1_99586_TW88AZ8920_1785253090000_2026-07-28-15-38-10-UTC_background_tw01_motorcycle_conf90_jpg.rf.00243974ebab5741c07bb691ac6df8a6.jpg
+    label_filename: NVR154_CH1_99586_TW88AZ8920_1785253090000_2026-07-28-15-38-10-UTC_background_tw01_motorcycle_conf90_jpg.rf.00243974ebab5741c07bb691ac6df8a6.txt
+    annotation_line: 2
+    original_annotation: "8 0.5428921568627451 0.15220125786163521 0.24019607843137256 0.1509433962264151"
+    old_class: 8
+    new_class: null
+    action: PROPOSED_DELETE
+    reason: Bbox nằm trên thùng/top-box của xe phía trước, không phải mũ bảo hiểm.
+    approval_status: NEEDS_USER_APPROVAL
+  - split: train
+    filename: NVR154_CH2_14291_TN88F4974_1785951539000_2026-08-05-17-38-59-UTC_background_tw02_motorcycle_conf81_jpg.rf.66f25b8de7ea089ec74a992a956ee8ee.jpg
+    label_filename: NVR154_CH2_14291_TN88F4974_1785951539000_2026-08-05-17-38-59-UTC_background_tw02_motorcycle_conf81_jpg.rf.66f25b8de7ea089ec74a992a956ee8ee.txt
+    annotation_line: 2
+    original_annotation: "8 0.4656084656084656 0.17486338797814208 0.328042328042328 0.16120218579234974"
+    old_class: 8
+    new_class: null
+    action: PROPOSED_DELETE
+    reason: Bbox nằm trên balô/lưng người lái, không bao quanh đầu hoặc mũ.
+    approval_status: NEEDS_USER_APPROVAL
+  - split: train
+    filename: NVR154_CH2_40741_TN39CU9513_1784895629000_2026-07-24-12-20-29-UTC_background_tw03_motorcycle_conf72_jpg.rf.eb83c878a1ac9aa1f213ad7576e2c33a.jpg
+    label_filename: NVR154_CH2_40741_TN39CU9513_1784895629000_2026-07-24-12-20-29-UTC_background_tw03_motorcycle_conf72_jpg.rf.eb83c878a1ac9aa1f213ad7576e2c33a.txt
+    annotation_line: 3
+    original_annotation: "8 0.82752 0.1951128818061089 0.345 0.13725099601593624"
+    old_class: 8
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Bbox bao quanh tóc/đầu trần của người lái; clipping chỉ sửa hình học, không sửa sai class.
+    approval_status: APPROVED_FOR_PROCESSED

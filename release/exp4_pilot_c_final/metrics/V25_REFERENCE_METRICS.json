@@ -1,0 +1,159 @@
+{
+  "note": "Historical V25 artifacts only; V25 was NOT re-run in the EXP4 A/B/C/D evaluation pass.",
+  "checkpoint_sha256": "be11674c079341284e3299fee1a01e97122dfbee3fc745f6c92da67d8aa3bfe6",
+  "v25_trial_split_provisional": {
+    "status": "PROVISIONAL_LEAKAGE_RISK",
+    "train_images": 111,
+    "val_images": 29,
+    "test_images": 14,
+    "val": {
+      "precision": 0.8919122950306324,
+      "recall": 0.7513449973334074,
+      "mAP50": 0.9165572371245428,
+      "mAP50_95": 0.625536228074348
+    },
+    "test": {
+      "precision": 0.7344766046549696,
+      "recall": 0.9355049125018713,
+      "mAP50": 0.9144976807028457,
+      "mAP50_95": 0.6318305107504085
+    },
+    "test_diagnostics_conf_0_25": {
+      "tp": 43,
+      "fp": 9,
+      "fn": 4
+    }
+  },
+  "historical_dev44_audit_20261124": {
+    "source": "VALIDATION_AND_FIX_REPORT/evidence/dev44_map_evaluation.json (RTX 3060, imgsz=640, conf=0.001, iou=0.7)",
+    "V25": {
+      "precision": 0.2049,
+      "recall": 0.1341,
+      "map50": 0.0846,
+      "map50_95": 0.0291,
+      "per_class": {
+        "motorcycle": {
+          "gt": 300,
+          "precision": 0.1322,
+          "recall": 0.0667,
+          "map50": 0.0441,
+          "map50_95": 0.0106
+        },
+        "pillion_helmet": {
+          "gt": 55,
+          "precision": 0.0506,
+          "recall": 0.0545,
+          "map50": 0.0089,
+          "map50_95": 0.0019
+        },
+        "pillion_no_helmet": {
+          "gt": 22,
+          "precision": 0.2867,
+          "recall": 0.4091,
+          "map50": 0.2318,
+          "map50_95": 0.0929
+        },
+        "rider_helmet": {
+          "gt": 260,
+          "precision": 0.3022,
+          "recall": 0.0654,
+          "map50": 0.0569,
+          "map50_95": 0.0148
+        },
+        "rider_no_helmet": {
+          "gt": 40,
+          "precision": 0.2528,
+          "recall": 0.075,
+          "map50": 0.0815,
+          "map50_95": 0.0255
+        }
+      }
+    },
+    "EXP2": {
+      "precision": 0.4623,
+      "recall": 0.4114,
+      "map50": 0.4058,
+      "map50_95": 0.2248,
+      "per_class": {
+        "motorcycle": {
+          "gt": 300,
+          "precision": 0.501,
+          "recall": 0.7767,
+          "map50": 0.7214,
+          "map50_95": 0.4581
+        },
+        "pillion_helmet": {
+          "gt": 55,
+          "precision": 0.2247,
+          "recall": 0.1455,
+          "map50": 0.1034,
+          "map50_95": 0.048
+        },
+        "pillion_no_helmet": {
+          "gt": 22,
+          "precision": 0.5159,
+          "recall": 0.2273,
+          "map50": 0.2846,
+          "map50_95": 0.1571
+        },
+        "rider_helmet": {
+          "gt": 260,
+          "precision": 0.4851,
+          "recall": 0.7077,
+          "map50": 0.5716,
+          "map50_95": 0.2967
+        },
+        "rider_no_helmet": {
+          "gt": 40,
+          "precision": 0.5846,
+          "recall": 0.2,
+          "map50": 0.3482,
+          "map50_95": 0.1642
+        }
+      }
+    },
+    "EXP3": {
+      "precision": 0.4554,
+      "recall": 0.4026,
+      "map50": 0.3906,
+      "map50_95": 0.2234,
+      "per_class": {
+        "motorcycle": {
+          "gt": 300,
+          "precision": 0.5653,
+          "recall": 0.7633,
+          "map50": 0.7328,
+          "map50_95": 0.4854
+        },
+        "pillion_helmet": {
+          "gt": 55,
+          "precision": 0.1053,
+          "recall": 0.0545,
+          "map50": 0.0801,
+          "map50_95": 0.0388
+        },
+        "pillion_no_helmet": {
+          "gt": 22,
+          "precision": 0.553,
+          "recall": 0.3182,
+          "map50": 0.2839,
+          "map50_95": 0.1576
+        },
+        "rider_helmet": {
+          "gt": 260,
+          "precision": 0.4963,
+          "recall": 0.6769,
+          "map50": 0.5435,
+          "map50_95": 0.283
+        },
+        "rider_no_helmet": {
+          "gt": 40,
+          "precision": 0.5573,
+          "recall": 0.2,
+          "map50": 0.3125,
+          "map50_95": 0.1523
+        }
+      }
+    }
+  }
+}

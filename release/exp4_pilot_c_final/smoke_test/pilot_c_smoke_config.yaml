@@ -1,0 +1,22 @@
+# Isolated smoke-test configuration for EXP4 Pilot C (does NOT alter default V25 demo)
+model_key: PILOT_C_SMOKE
+weights_path: release/exp4_pilot_c_final/weights/best.pt
+expected_sha256: 403e8e47b81e7cf3937834cbdd1f654cda943f86ab9e0b8d19d558427c527378
+class_names:
+  - motorcycle
+  - pillion_helmet
+  - pillion_no_helmet
+  - rider_helmet
+  - rider_no_helmet
+inference:
+  imgsz: 640
+  conf: 0.25
+  iou: 0.70
+  max_det: 300
+  device: "0"
+  half: false
+sample_image: reports/v29_exp4_pilot_d/training_work/images/val/EVAL_001.jpg
+sample_video: V29_EXP4_PILOT_B/DATA_IMPROVEMENT/DEV_source541_720_lossless.mkv
+video_limit_frames: 30
+video_stride: 1
+output_dir: reports/exp4_pilot_c_smoke_test_20261127

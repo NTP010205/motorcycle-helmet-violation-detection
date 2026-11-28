@@ -1,0 +1,44 @@
+# V22 safety adapter. TV1/TV2 checkpoints and TV1's public API stay unchanged.
+detector:
+  weights: weights/det_v1_experimental_v20.pt
+  confidence: 0.25
+  device: cpu
+  imgsz: 960
+
+head_classifier:
+  weights: weights/head_best_calibrated.pt
+  device: cpu
+  primary_head_crop_ratio: 0.42
+  min_crop_pixels: 12
+  confirmation_min_confidence: 0.75
+
+person_recovery:
+  enabled: true
+  weights: weights/yolov8n.pt
+  source: ultralytics/assets release v8.3.0
+  confidence: 0.25
+  device: cpu
+  imgsz: 640
+  policy: review_only
+  recovered_head_policy: require_head_locator
+
+vehicle_crosscheck:
+  enabled: true
+  labels:
+    2: car
+    3: motorcycle
+    5: bus
+    7: truck
+  inference_confidence: 0.25
+  conflict_min_confidence: 0.55
+  overlap_iomin: 0.50
+  confidence_margin_over_motorcycle: 0.10
+  policy: review_only
+
+semantic_safety:
+  role_min_detector_confidence: 0.60
+  helmet_min_detector_confidence: 0.60
+  low_confidence_role: unknown
+  disagreement_helmet: unknown
+  violation_requires_known_role_and_helmet: true
+

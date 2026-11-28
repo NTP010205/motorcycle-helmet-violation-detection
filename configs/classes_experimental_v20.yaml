@@ -1,0 +1,20 @@
+schema_version: 1
+dataset_version: helmet_smart_crop_experiment_v19
+status: EXPERIMENTAL_MODEL_PRODUCTION_NOT_READY
+active_profile: helmet_smart_crop_experimental_v20
+profiles:
+  helmet_smart_crop_experimental_v20:
+    enabled: true
+    source_ids: [0, 1, 2, 3, 4]
+    source_to_yolo: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4}
+    names:
+      0: motorcycle
+      1: pillion_helmet
+      2: pillion_no_helmet
+      3: rider_helmet
+      4: rider_no_helmet
+    violation_classes: [pillion_no_helmet, rider_no_helmet]
+    training_scope:
+      images: 18
+      independent_tracks: 9
+      production_ready: false

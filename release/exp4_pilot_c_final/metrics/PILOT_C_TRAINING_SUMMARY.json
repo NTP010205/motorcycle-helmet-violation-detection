@@ -1,0 +1,45 @@
+{
+  "model": "EXP4_PILOT_C",
+  "status": "TRAINING_PASS",
+  "epochs_run": 8,
+  "epochs_max": 20,
+  "patience": 4,
+  "best_epoch": 4,
+  "best_fitness": 0.2764,
+  "early_stopped": true,
+  "elapsed_seconds": 120.14236290000008,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "init_checkpoint": "GUI_NHOM_EXP4_CHECKPOINT_20261125/.../weights/best.pt (Pilot A)",
+  "init_sha256": "fe9c582bc388efc8d1bcac15a33137556e4e405054d3461d9044468d7ecbc9db",
+  "best_checkpoint": "weights/best.pt",
+  "best_sha256": "403e8e47b81e7cf3937834cbdd1f654cda943f86ab9e0b8d19d558427c527378",
+  "last_sha256": "25f81cd75e9f0518c045d5bf06701ad368dc602953a4bb49522f4d98f5e39c6b",
+  "train_images": 179,
+  "train_bbox": 1749,
+  "train_class_counts": [
+    749,
+    156,
+    96,
+    679,
+    69
+  ],
+  "val_split": "DEV44",
+  "val_images": 44,
+  "val_bbox": 677,
+  "val_class_counts": [
+    300,
+    55,
+    22,
+    260,
+    40
+  ],
+  "test_status": "FINAL_TEST_PENDING",
+  "final_losses": {
+    "train/box_loss": 0.87757,
+    "train/cls_loss": 0.59073,
+    "train/dfl_loss": 0.99487,
+    "val/box_loss": 1.39414,
+    "val/cls_loss": 1.11721,
+    "val/dfl_loss": 1.14462
+  }
+}

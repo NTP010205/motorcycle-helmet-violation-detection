@@ -1,0 +1,108 @@
+schema_version: 1
+dataset: roboflow_helmet_v4
+review_date: 2026-10-18
+overall:
+  status: MAPPING_NOT_APPROVED
+  finding: >-
+    Các mẫu đã xem hỗ trợ mạnh cho 0/5 = motorcycle, 2/7 =
+    pillion_no_helmet và 4/9 = rider_no_helmet. Tuy nhiên, cặp 1/6 và 3/8
+    có mâu thuẫn ngữ nghĩa rõ ràng: nhiều bbox helmet nằm trên tóc, đầu trần,
+    khăn trùm đầu, đèn xe hoặc yên xe. Không thể duyệt mapping many-to-one
+    trước khi sửa hoặc loại có kiểm chứng các annotation này.
+pairs:
+  "0-5":
+    status: CONSISTENT_IN_30_REVIEWED_IMAGES_NOT_APPROVED
+    finding: >-
+      15 mẫu ID 0 và 15 mẫu ID 5 đều dùng bbox lớn bao quanh xe máy cùng
+      người ngồi trên xe. Không thấy mâu thuẫn ngữ nghĩa rõ trong tập mẫu,
+      nhưng kết quả này không tự động phê duyệt toàn bộ mapping.
+  "1-6":
+    status: CONTRADICTIONS_FOUND_MAPPING_BLOCKED
+    finding: >-
+      Đã xem toàn bộ 4 ảnh chứa ID 1 và toàn bộ 15 ảnh chứa ID 6. Chỉ 1/4
+      mẫu ID 1 thể hiện mũ bảo hiểm rõ ràng; ba mẫu còn lại là tóc hoặc khăn
+      trùm đầu. ID 6 cũng có bbox trên đầu trần, đèn xe, yên xe và trường hợp
+      đánh vào mũ của người lái thay vì người ngồi sau. Kết quả toàn bộ 19
+      annotation: 11 giữ nguyên hợp lệ, 6 relabel đủ bằng chứng và 2 đề xuất
+      xóa đang chờ duyệt. Validation còn 0 và test còn 0 mẫu hợp lệ.
+    suspicious:
+      - file: 01444_TN34AZ6593_ev_320454_tr_NVR154_CH3_1790493206954_2284_full_frame_jpg.rf.84da5161bdf074b2aef7d5cdcbc37860.jpg
+        reason: ID 1 nằm trên khăn trùm đầu, không thấy vỏ mũ bảo hiểm.
+      - file: 01463_TN56M5640_ev_58011_tr_NVR154_CH2_1790492302990_2170_full_frame_jpg.rf.bafae65adec6b81abb46aedba5ee767d.jpg
+        reason: ID 1 nằm trên khăn che đầu/mặt, không phải mũ bảo hiểm rõ ràng.
+      - file: 01023_TN34Y2386_ev_326295_tr_NVR154_CH3_1790563276707_2_full_frame_jpg.rf.42ddba49e4e81f148b870a54344e69b0.jpg
+        reason: ID 1 nằm trên tóc/đầu trần của người ngồi sau.
+      - file: 00796_TN88P5703_ev_56161_tr_NVR154_CH1_1790571583955_2039_full_frame_jpg.rf.d14ecf214c9b0b982646b7c11f0c88da.jpg
+        reason: ID 6 nằm trên đầu trần, không có mũ bảo hiểm.
+      - file: NVR154_CH2_14245_1154_1785951405000_2026-08-05-17-36-45-UTC_background_tw02_motorcycle_conf77_jpg.rf.183c861cca72af8d1119c136420ff5a2.jpg
+        reason: ID 6 có vẻ nằm trên mũ người lái phía trước, không phải người ngồi sau.
+      - file: NVR154_CH2_42065_TN30CA1827_1784900018000_2026-07-24-13-33-38-UTC_background_tw02_motorcycle_conf75_jpg.rf.a9616ac1d037a8912bfb9e2fcba087cf.jpg
+        reason: ID 6 nằm trên đèn trước của xe, sai vị trí và sai ngữ nghĩa.
+      - file: NVR154_CH2_5245_KA02AB7984_1786014165000_2026-08-06-11-02-45-UTC_background_tw02_motorcycle_conf87_jpg.rf.de22b0ee5de45464216fc1f98814aa11.jpg
+        reason: ID 6 nằm ở vùng yên/xe bị cắt mép, không bao quanh mũ bảo hiểm.
+      - file: NVR154_CH2_6439_TN88K2973_1786017634000_2026-08-06-12-00-34-UTC_background_tw02_motorcycle_conf60_jpg.rf.5d23a9a6aaf7174983c2cfac7a2168f7.jpg
+        reason: ID 6 nằm trên tóc của người ngồi sau, không thấy mũ bảo hiểm.
+  "2-7":
+    status: CONSISTENT_IN_30_REVIEWED_IMAGES_NOT_APPROVED
+    finding: >-
+      15 mẫu mỗi ID đều tập trung vào đầu người ngồi sau không đội mũ; khăn,
+      tóc và che khuất làm một số trường hợp khó nhưng không thấy mâu thuẫn
+      rõ như cặp 1/6. Vẫn cần làm sạch cùng quy tắc vai trò rider/pillion.
+  "3-8":
+    status: CONTRADICTIONS_FOUND_MAPPING_BLOCKED
+    finding: >-
+      Đã xem toàn bộ 29 annotation ID 3: 18 giữ nguyên, 4 relabel đủ bằng
+      chứng và 7 NEEDS_REVIEW. Với ID 8 mới xem mẫu có chủ đích 29/2139:
+      25 giữ nguyên, 1 relabel, 2 đề xuất xóa và 1 NEEDS_REVIEW. Kết quả ID 8
+      không đại diện thống kê cho toàn bộ class.
+    suspicious:
+      - file: 01003_TN28AP5917_ev_326393_tr_NVR154_CH3_1790563934664_156_full_frame_jpg.rf.a50c6f39e27233cf7b99753eb048cad6.jpg
+        reason: ID 3 nằm trên khăn/tóc, không thấy mũ bảo hiểm rõ ràng.
+      - file: 01102_TN88U8110_ev_48697_tr_NVR154_CH1_1790508429863_4289_full_frame_jpg.rf.8747d2e7e9c71ef7943b285cf7257aab.jpg
+        reason: ID 3 nằm trên đầu trần của người lái.
+      - file: 01322_TN8C2772_ev_321569_tr_NVR154_CH3_1790498610533_2992_full_frame_jpg.rf.c113afd182b5ee4af668b3c2eef08fa9.jpg
+        reason: ID 3 nằm trên tóc/đầu trần của người lái.
+      - file: 01595_TN88A152_ev_56251_tr_NVR154_CH2_1790485719460_1387_full_frame_jpg.rf.af70a79f0739ef64f5f32ed893aa3846.jpg
+        reason: ID 3 nằm trên tóc, không có mũ bảo hiểm.
+      - file: NVR154_CH2_40741_TN39CU9513_1784895629000_2026-07-24-12-20-29-UTC_background_tw03_motorcycle_conf72_jpg.rf.eb83c878a1ac9aa1f213ad7576e2c33a.jpg
+        reason: ID 8 nằm trên tóc/đầu trần; đồng thời bbox vượt mép phải rất nhỏ.
+  "4-9":
+    status: CONSISTENT_IN_30_REVIEWED_IMAGES_NOT_APPROVED
+    finding: >-
+      15 mẫu ID 4 và 15 mẫu ID 9 đều tập trung vào đầu người lái không đội
+      mũ. Không thấy mâu thuẫn ngữ nghĩa rõ trong tập mẫu, nhưng mapping tổng
+      thể vẫn bị khóa bởi cặp 1/6 và 3/8.
+bbox_events:
+  "20260921_171253_TN88P4302_NO_HELMET_ev_62090_tr_NVR154_CH1_1789991493694_7041_thumbnail_jpg.rf.0ebe9a87bb8f9cf16b24e1e19b8549df.txt:3":
+    status: VISUALLY_ACCEPTABLE_FOR_CLIPPING
+    note: Bbox ID 7 bao quanh đầu không đội mũ; chỉ vượt mép trên do sai số rất nhỏ.
+  "NVR154_CH1_38369_TN45B08799_1784898211000_2026-07-24-13-03-31-UTC_background_tw02_motorcycle_conf53_jpg.rf.a1675dc44c07b8b49b3b5fc4d8ba5f5c.txt:2":
+    status: VISUALLY_ACCEPTABLE_FOR_CLIPPING
+    note: Bbox ID 9 bao quanh đầu trần ở mép phải; clipping không làm mất nội dung đáng kể.
+  "NVR154_CH1_5001_TW28BP3739_1786013407000_2026-08-06-10-50-07-UTC_background_tw01_motorcycle_conf67_jpg.rf.5c1c1f29b88cec34a4ccd4ea08653705.txt:2":
+    status: VISUALLY_ACCEPTABLE_FOR_CLIPPING
+    note: Bbox ID 8 bao quanh mũ bảo hiểm và chỉ vượt mép phải rất nhỏ.
+  "NVR154_CH1_5226_9652_1786014151000_2026-08-06-11-02-31-UTC_background_tw02_motorcycle_conf52_jpg.rf.94866a73b016aa9b1522cef69d7ff6b5.txt:1":
+    status: VISUALLY_ACCEPTABLE_FOR_CLIPPING
+    note: Bbox motorcycle lớn và chỉ vượt mép phải ở mức làm tròn.
+  "NVR154_CH1_7241_TN33BL5245_1786021161000_2026-08-06-12-59-21-UTC_background_tw01_motorcycle_conf86_jpg.rf.89c7600802b2395181c9c646c1d05420.txt:3":
+    status: VISUALLY_ACCEPTABLE_FOR_CLIPPING
+    note: Bbox ID 7 bao quanh đầu không đội mũ; vượt mép trên rất nhỏ.
+  "NVR154_CH1_96609_TN88F4856_1785860700000_2026-08-04-16-25-00-UTC_background_tw03_motorcycle_conf64_jpg.rf.8ef622c065620c0bee2e26c446d8430c.txt:2":
+    status: VISUALLY_ACCEPTABLE_FOR_CLIPPING
+    note: Bbox ID 7 bao quanh đầu không đội mũ; vượt mép trên rất nhỏ.
+  "NVR154_CH2_14652_P3378_1785952669000_2026-08-05-17-57-49-UTC_background_tw02_motorcycle_conf51_jpg.rf.73923fa587bc96beadc803ac088f63a8.txt:2":
+    status: VISUALLY_ACCEPTABLE_FOR_CLIPPING
+    note: Bbox motorcycle lớn và chỉ vượt mép phải ở mức làm tròn.
+  "NVR154_CH2_3383_T38CM708_1785921000000_2026-08-05-09-10-00-UTC_background_tw02_motorcycle_conf53_jpg.rf.b53232eee637464b465deffe172c5943.txt:2":
+    status: VISUALLY_ACCEPTABLE_FOR_CLIPPING
+    note: Bbox ID 9 bao quanh đầu trần ở mép phải; clipping giữ nguyên nội dung hữu ích.
+  "NVR154_CH2_40741_TN39CU9513_1784895629000_2026-07-24-12-20-29-UTC_background_tw03_motorcycle_conf72_jpg.rf.eb83c878a1ac9aa1f213ad7576e2c33a.txt:3":
+    status: CORRECTION_APPROVED_FOR_PROCESSED
+    note: Bbox ID 8 nằm trên tóc/đầu trần của người lái; đã duyệt relabel chính xác dòng này sang raw ID 9 trong processed rồi mới clip.
+  "NVR154_CH2_5132_TN28BK9887_1785926010000_2026-08-05-10-33-30-UTC_background_tw01_motorcycle_conf69_jpg.rf.992ee9a11afcdc5f051d3610ba9b4f64.txt:2":
+    status: VISUALLY_ACCEPTABLE_FOR_CLIPPING
+    note: Bbox ID 9 bao quanh đầu trần bị cắt mép phải; clipping hợp lý.
+  "NVR154_CH2_6674_TN48BT6629_1786018370000_2026-08-06-12-12-50-UTC_background_tw03_motorcycle_conf81_jpg.rf.94af67b6a596b58cf2664bf5cac94ec0.txt:2":
+    status: VISUALLY_ACCEPTABLE_FOR_CLIPPING
+    note: Bbox ID 9 bao quanh phần đầu trần đang ra khỏi ảnh; clipping hợp lý.

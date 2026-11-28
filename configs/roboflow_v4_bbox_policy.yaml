@@ -1,0 +1,16 @@
+schema_version: 1
+dataset: roboflow_helmet_v4
+policy_verified: true
+mode: clip_to_image
+empty_box_action: drop_and_log
+manual_review_area_loss_threshold: 0.05
+manual_review_approved: false
+semantic_review_notes: roboflow_v4_visual_review_notes.yaml
+semantic_review_approved: false
+reason: >-
+  The dataset owner approved controlled clipping for the 11 boundary-crossing
+  boxes on 2026-10-18. Clipping must happen only while writing the processed
+  dataset, through corner coordinates, with every change recorded. Raw labels
+  must remain unchanged. An empty result is dropped and logged. Any box losing
+  at least 5 percent of its original normalized area requires an additional
+  manual approval before normalization.

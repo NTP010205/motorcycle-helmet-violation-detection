@@ -1,0 +1,9 @@
+nc: 5
+names:
+  0: motorcycle
+  1: pillion_helmet
+  2: pillion_no_helmet
+  3: rider_helmet
+  4: rider_no_helmet
+note: Portable 5-class profile for EXP4 Pilot C inference; dataset images/labels are
+  excluded from GitHub release.

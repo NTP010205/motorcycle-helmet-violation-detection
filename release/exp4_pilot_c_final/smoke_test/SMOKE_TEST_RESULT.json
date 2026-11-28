@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "model_key": "PILOT_C_SMOKE",
+  "weights_relpath": "weights/best.pt",
+  "weights_sha256": "403e8e47b81e7cf3937834cbdd1f654cda943f86ab9e0b8d19d558427c527378",
+  "sha256_verified": true,
+  "class_names_verified": [
+    "motorcycle",
+    "pillion_helmet",
+    "pillion_no_helmet",
+    "rider_helmet",
+    "rider_no_helmet"
+  ],
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "image_smoke": {
+    "sample_image": "EVAL_001.jpg",
+    "cold_ms_including_load": 4576.36,
+    "warm_ms": 76.98,
+    "warm_fps": 12.99,
+    "detections_total": 30,
+    "counts_by_class": {
+      "motorcycle": 14,
+      "rider_helmet": 15,
+      "pillion_helmet": 1
+    },
+    "invalid_geometry_count": 0
+  },
+  "video_smoke": {
+    "source_clip": "DEV_source541_720_lossless.mkv",
+    "frames_decoded": 30,
+    "frames_analyzed": 30,
+    "mp4_outputs_verified": true,
+    "raw_detector_fps": 17.96,
+    "pipeline_fps_no_encode": 2.26,
+    "end_to_end_fps_with_encode": 1.97,
+    "processing_seconds": 15.25,
+    "raw_detections": {
+      "motorcycle": 268,
+      "rider_helmet": 200,
+      "pillion_helmet": 27
+    }
+  },
+  "v25_default_demo_unchanged": true,
+  "protected_hashes_verified": {
+    "RUN_DEMO.ps1": "e305233ccf019ddda366d3033c8a2a131d2ab52a0d0b3ad097fd7219403cea78",
+    "experiments/v29_video_ab_demo/app.py": "6d284134c574992b20c6c4f6527ab1e5160a41cf70eb6693c5ba2316b80cdc4c",
+    "experiments/v29_video_ab_demo/runtime.py": "b6f40c1e7c9d0a4619cf2d66ca154e036d44457d49244d4ac5f92bcd641d3aca",
+    "experiments/v29_video_ab_demo/engine.py": "c09a5ee79966068dbb04d2adc9e9ad788f1dc6cc3fe55f5c2ccccefeee5e22b2",
+    "experiments/v29_video_ab_demo/image_demo.py": "09ff643920f26211ddf832d253a6fb26d783ea61f36b345ed1d7676ead9159ab",
+    "configs/detector.yaml": "2484a44d8ad162885aa64ebaec0794f216426e9d0c346dbb77bf4e318ccab20e",
+    "runs/v25_yolov8m_trial/train/weights/best.pt": "be11674c079341284e3299fee1a01e97122dfbee3fc745f6c92da67d8aa3bfe6"
+  },
+  "test_used": false,
+  "test_status": "FINAL_TEST_PENDING"
+}

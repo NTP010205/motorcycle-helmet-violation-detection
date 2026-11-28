@@ -1,0 +1,120 @@
+schema_version: 1
+dataset: roboflow_helmet_v4
+checkpoint_date: 2026-10-18
+checkpoint_status: FROZEN_NO_GO
+raw_dataset_unchanged: true
+mapping_verified: false
+normalization_authorized: false
+source_review_manifest: roboflow_v4_corrections_review.yaml
+entry_count: 11
+entries:
+  - split: train
+    filename: 01444_TN34AZ6593_ev_320454_tr_NVR154_CH3_1790493206954_2284_full_frame_jpg.rf.84da5161bdf074b2aef7d5cdcbc37860.jpg
+    label_filename: 01444_TN34AZ6593_ev_320454_tr_NVR154_CH3_1790493206954_2284_full_frame_jpg.rf.84da5161bdf074b2aef7d5cdcbc37860.txt
+    annotation_line: 4
+    original_annotation: "1 0.5953125 0.16226415094339622 0.240625 0.15849056603773584"
+    old_class: 1
+    new_class: 7
+    action: RELABEL_CLASS
+    reason: Khăn trùm đầu của người ngồi sau, không phải mũ bảo hiểm.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01463_TN56M5640_ev_58011_tr_NVR154_CH2_1790492302990_2170_full_frame_jpg.rf.bafae65adec6b81abb46aedba5ee767d.jpg
+    label_filename: 01463_TN56M5640_ev_58011_tr_NVR154_CH2_1790492302990_2170_full_frame_jpg.rf.bafae65adec6b81abb46aedba5ee767d.txt
+    annotation_line: 4
+    original_annotation: "1 0.5694444444444444 0.24593241551939926 0.2337962962962963 0.1414267834793492"
+    old_class: 1
+    new_class: 7
+    action: RELABEL_CLASS
+    reason: Khăn/tóc của người ngồi sau, không phải mũ bảo hiểm.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: val
+    filename: 01023_TN34Y2386_ev_326295_tr_NVR154_CH3_1790563276707_2_full_frame_jpg.rf.42ddba49e4e81f148b870a54344e69b0.jpg
+    label_filename: 01023_TN34Y2386_ev_326295_tr_NVR154_CH3_1790563276707_2_full_frame_jpg.rf.42ddba49e4e81f148b870a54344e69b0.txt
+    annotation_line: 3
+    original_annotation: "1 0.4701492537313433 0.21978851963746224 0.22139303482587064 0.14652567975830816"
+    old_class: 1
+    new_class: 7
+    action: RELABEL_CLASS
+    reason: Người ngồi sau để đầu trần/tóc, không có mũ bảo hiểm.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 00796_TN88P5703_ev_56161_tr_NVR154_CH1_1790571583955_2039_full_frame_jpg.rf.d14ecf214c9b0b982646b7c11f0c88da.jpg
+    label_filename: 00796_TN88P5703_ev_56161_tr_NVR154_CH1_1790571583955_2039_full_frame_jpg.rf.d14ecf214c9b0b982646b7c11f0c88da.txt
+    annotation_line: 2
+    original_annotation: "6 0.5140388768898488 0.16496815286624203 0.27429805615550756 0.1592356687898089"
+    old_class: 6
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Đầu trần của người lái duy nhất trên xe.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: NVR154_CH2_14245_1154_1785951405000_2026-08-05-17-36-45-UTC_background_tw02_motorcycle_conf77_jpg.rf.183c861cca72af8d1119c136420ff5a2.jpg
+    label_filename: NVR154_CH2_14245_1154_1785951405000_2026-08-05-17-36-45-UTC_background_tw02_motorcycle_conf77_jpg.rf.183c861cca72af8d1119c136420ff5a2.txt
+    annotation_line: 2
+    original_annotation: "6 0.38175942549371633 0.22706955530216646 0.293411131059246 0.14838084378563282"
+    old_class: 6
+    new_class: 8
+    action: RELABEL_CLASS
+    reason: Mũ của người lái phía trước, không phải người ngồi sau.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: NVR154_CH2_6439_TN88K2973_1786017634000_2026-08-06-12-00-34-UTC_background_tw02_motorcycle_conf60_jpg.rf.5d23a9a6aaf7174983c2cfac7a2168f7.jpg
+    label_filename: NVR154_CH2_6439_TN88K2973_1786017634000_2026-08-06-12-00-34-UTC_background_tw02_motorcycle_conf60_jpg.rf.5d23a9a6aaf7174983c2cfac7a2168f7.txt
+    annotation_line: 2
+    original_annotation: "6 0.3273972602739726 0.07880910683012259 0.26575342465753427 0.15761821366024517"
+    old_class: 6
+    new_class: 7
+    action: RELABEL_CLASS
+    reason: Tóc của người ngồi sau, không thấy mũ bảo hiểm.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01003_TN28AP5917_ev_326393_tr_NVR154_CH3_1790563934664_156_full_frame_jpg.rf.a50c6f39e27233cf7b99753eb048cad6.jpg
+    label_filename: 01003_TN28AP5917_ev_326393_tr_NVR154_CH3_1790563934664_156_full_frame_jpg.rf.a50c6f39e27233cf7b99753eb048cad6.txt
+    annotation_line: 4
+    original_annotation: "3 0.45524691358024694 0.1672158154859967 0.23148148148148148 0.1614497528830313"
+    old_class: 3
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Người lái đội khăn vải, không có mũ bảo hiểm cứng.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01102_TN88U8110_ev_48697_tr_NVR154_CH1_1790508429863_4289_full_frame_jpg.rf.8747d2e7e9c71ef7943b285cf7257aab.jpg
+    label_filename: 01102_TN88U8110_ev_48697_tr_NVR154_CH1_1790508429863_4289_full_frame_jpg.rf.8747d2e7e9c71ef7943b285cf7257aab.txt
+    annotation_line: 4
+    original_annotation: "3 0.5377049180327869 0.13920454545454544 0.3081967213114754 0.13210227272727273"
+    old_class: 3
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Đầu trần của người lái.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01322_TN8C2772_ev_321569_tr_NVR154_CH3_1790498610533_2992_full_frame_jpg.rf.c113afd182b5ee4af668b3c2eef08fa9.jpg
+    label_filename: 01322_TN8C2772_ev_321569_tr_NVR154_CH3_1790498610533_2992_full_frame_jpg.rf.c113afd182b5ee4af668b3c2eef08fa9.txt
+    annotation_line: 2
+    original_annotation: "3 0.5285714285714286 0.16148648648648647 0.34 0.1581081081081081"
+    old_class: 3
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Tóc/đầu trần của người lái duy nhất.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: 01595_TN88A152_ev_56251_tr_NVR154_CH2_1790485719460_1387_full_frame_jpg.rf.af70a79f0739ef64f5f32ed893aa3846.jpg
+    label_filename: 01595_TN88A152_ev_56251_tr_NVR154_CH2_1790485719460_1387_full_frame_jpg.rf.af70a79f0739ef64f5f32ed893aa3846.txt
+    annotation_line: 2
+    original_annotation: "3 0.5498533724340176 0.12421875 0.22287390029325513 0.140625"
+    old_class: 3
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Tóc/đầu trần của người lái duy nhất.
+    approval_status: APPROVED_FOR_PROCESSED
+  - split: train
+    filename: NVR154_CH2_40741_TN39CU9513_1784895629000_2026-07-24-12-20-29-UTC_background_tw03_motorcycle_conf72_jpg.rf.eb83c878a1ac9aa1f213ad7576e2c33a.jpg
+    label_filename: NVR154_CH2_40741_TN39CU9513_1784895629000_2026-07-24-12-20-29-UTC_background_tw03_motorcycle_conf72_jpg.rf.eb83c878a1ac9aa1f213ad7576e2c33a.txt
+    annotation_line: 3
+    original_annotation: "8 0.82752 0.1951128818061089 0.345 0.13725099601593624"
+    old_class: 8
+    new_class: 9
+    action: RELABEL_CLASS
+    reason: Tóc/đầu trần của người lái; relabel trước khi clipping hình học.
+    approval_status: APPROVED_FOR_PROCESSED

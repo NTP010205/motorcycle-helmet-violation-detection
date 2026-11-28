@@ -1,0 +1,6 @@
+# Install a PyTorch build matching your CPU/CUDA environment first, then runtime deps:
+#   pip install -r release/exp4_pilot_c_final/requirements_release.txt
+-r ../../release/exp4_pilot_c_final/requirements_release.txt
+openpyxl>=3.1,<4
+pytest>=8,<10
+pytest-subtests==0.15.0

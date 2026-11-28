@@ -1,0 +1,12 @@
+# Copy the real YAML provided by TV1, or edit this example to match real data.
+# Paths here are resolved relative to this YAML file by src.tv2.data manifest.
+path: ../data/helmet
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: motorcycle
+  1: pillion_helmet
+  2: pillion_no_helmet
+  3: rider_helmet
+  4: rider_no_helmet
