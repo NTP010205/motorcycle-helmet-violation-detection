@@ -3,6 +3,12 @@
 > **Tuyên bố đánh giá bắt buộc:** *"Đây là kết quả đánh giá trên Provisional Holdout Test đã kiểm tra trùng lặp và duyệt nhãn. Tính độc lập theo nguồn/video gốc chưa được chứng nhận đầy đủ. Kết quả không được đồng nhất với independent external test."*  
 > **Trạng thái kiểm định độc lập:** **`FINAL_TEST_PENDING`** · **Mô hình mặc định Demo:** **`V25`** · **Mô hình nghiên cứu EXP4 cuối:** **`PILOT_C`**
 
+### Thông tin nhóm thực hiện
+- **Môn học:** Đồ án Học máy và Ứng dụng
+- **Sinh viên thực hiện:** Huỳnh Gia Huy, Nguyễn Thành Phát, Phan Thanh Tú, Huỳnh Trí Minh
+- **Giảng viên hướng dẫn:** ThS. Nguyễn Thái Anh
+- **Đơn vị:** Khoa Công nghệ Thông tin, Trường Công nghệ Văn Lang, Trường Đại học Văn Lang
+
 ---
 
 ## 1. Giới thiệu đề tài
@@ -141,6 +147,22 @@ Trong sidebar **Model** của `experiments/v29_video_ab_demo/app.py`:
 Chi tiết từng class (Slice A / Slice B AP50): `motorcycle` `86.08% / 86.33%`, `rider_helmet` `51.87% / 58.52%`, `rider_no_helmet` `51.52% / 54.54%`, `pillion_no_helmet` `29.69% / 31.51%`, `pillion_helmet` `11.63% / 20.68%`.  
 Xem đầy đủ tại [docs/provisional_holdout_eval/PROVISIONAL_TEST_PUBLIC_SUMMARY.md](docs/provisional_holdout_eval/PROVISIONAL_TEST_PUBLIC_SUMMARY.md).  
 **Trạng thái kiểm định nguồn độc lập:** **`FINAL_TEST_PENDING`**.
+
+### Đối chiếu 4 vòng EXP4 trên `DEV44` & Hiệu năng Smoke Test (`PILOT_C`)
+
+Đánh giá đồng nhất trên **`DEV44`** (`44` ảnh / `677` bbox, không phải tập test độc lập — xem chi tiết tại [MODEL_METRICS_DEV44_ABCD.csv](release/exp4_pilot_c_final/metrics/MODEL_METRICS_DEV44_ABCD.csv) và [TRAIN_DEV44_GAP_ABCD.csv](release/exp4_pilot_c_final/metrics/TRAIN_DEV44_GAP_ABCD.csv)):
+
+| Model | Precision (%) | Recall (%) | mAP50 (%) | mAP50:95 (%) | Gap TRAIN–DEV44 mAP50 / mAP50:95 (pp) |
+|---|---:|---:|---:|---:|---:|
+| **`PILOT_A`** | `42.85` | `47.85` | `44.50` | `26.15` | `43.60 / 39.12` |
+| **`PILOT_B`** | `51.85` | `47.32` | `45.20` | `26.68` | `42.41 / 40.72` |
+| **`PILOT_C`** | `53.48` | `44.11` | `47.65` | `27.62` | `33.93 / 31.89` |
+| **`PILOT_D`** | `58.99` | `43.08` | `45.96` | `27.28` | `38.62 / 36.12` |
+
+`PILOT_C` được chọn làm checkpoint nghiên cứu cuối vì đạt `mAP50` (`47.65%`) và `mAP50:95` (`27.62%`) cao nhất đồng thời có khoảng cách `TRAIN–DEV44` thấp nhất (`33.93` điểm % mAP50 / `31.89` điểm % mAP50:95), cân bằng tốt hơn giữa Precision và tỷ lệ lỗi vai trò/dương tính giả so với `PILOT_B` và `PILOT_D`.
+
+- **Smoke test tab ảnh (`PILOT_C`, RTX 4060 Laptop GPU, [SMOKE_TEST_RESULT.json](release/exp4_pilot_c_final/smoke_test/SMOKE_TEST_RESULT.json)):** Ảnh mẫu `EVAL_001.jpg` (`30` detections) có độ trễ cold-start gồm nạp model là `4576.36 ms` và độ trễ warm là `76.98 ms` (`12.99 FPS`).
+- **Smoke test tab video (`DEV_source541_720_lossless.mkv`, `30` frame):** Detector thô đạt `17.96 FPS`, nhưng khi chạy toàn chuỗi TV1–TV3 + `VideoTracking` tốc độ đạt `2.26 FPS` (chưa encode) và `1.97 FPS` toàn chuỗi kèm encode MP4 (`15.25 s` cho `30` frame), giải thích vì sao tab video chạy ở chế độ **xử lý xong rồi xem lại (offline)** thay vì realtime.
 
 ---
 
