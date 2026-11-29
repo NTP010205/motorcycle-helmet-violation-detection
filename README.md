@@ -160,6 +160,79 @@ Xem đầy đủ tại [docs/pilot_c_overfitting_analysis/OVERFITTING_ANALYSIS.m
 
 ---
 
+## Experimental Results — V1/V2 Research
+
+> **Phạm vi đo lường bắt buộc:** **Tất cả metric trong bảng và biểu đồ so sánh `Pilot C` với `V2-01` / `V2-02` / `V2-04` đều đo trên `DEV44`.**  
+> `DEV44` gồm **44 ảnh / 677 bbox** và là **validation set** dùng trong quá trình phát triển và lựa chọn mô hình — **không phải independent test**.  
+> Kết quả **Provisional Holdout V1** tại [Mục 9](#9-k%E1%BA%BFt-qu%E1%BA%A3-%C4%91%C3%A1nh-gi%C3%A1-provisional-holdout-exp4-pilot-c) (`149` ảnh Slice A / `123` ảnh Slice B) là một nhóm kết quả riêng, **không** thuộc bảng so sánh V2 trên `DEV44` và không được trộn lẫn với `TRAIN179` hoặc `DEV44`.
+
+### 1. V1 Pilot C Validation Baseline
+
+- Checkpoint V1 cuối nhánh EXP4 (`EXP4-PILOT-C_20261127`, `best_epoch = 4`, Early Stopping sau `epoch = 8` với `patience = 4`) đạt trên tập validation **`DEV44`** (đánh giá thống nhất standalone `conf=0.001, iou=0.70, imgsz=640`):
+  - **Precision:** `53.48%` · **Recall:** `44.11%` · **mAP50:** `47.65%` · **mAP50–95:** `27.62%`
+- Hai biểu đồ dưới đây vẽ trực tiếp từ log huấn luyện thật 8 epoch (`results.csv`), mỗi điểm tương ứng một epoch thực chạy (không nội suy, không làm mượt):
+
+![V1 Pilot C loss curves](docs/assets/plots/v1_pilot_c_loss_curves.png)
+
+![V1 Pilot C mAP curves](docs/assets/plots/v1_pilot_c_map_curves.png)
+
+### 2. V2 Experimental Comparison
+
+So sánh có kiểm soát giữa `V1 / Pilot C` và các thử nghiệm `V2` trên cùng tập validation **`DEV44`** (`44` ảnh, `677` bbox, `conf=0.001, iou=0.70, imgsz=640`):
+
+| Model | Thay đổi chính | Precision (%) | Recall (%) | mAP50 (%) | mAP50–95 (%) | Kết luận nghiên cứu |
+|---|---|---:|---:|---:|---:|---|
+| **`Pilot C`** | V1 Baseline (`EXP4-PILOT-C`) | `53.48` | `44.11` | `47.65` | `27.62` | V1 baseline |
+| **`V2-01 Mosaic`** | `mosaic: 0.0 -> 0.5` | `46.34` | `47.08` | `43.84` | `25.82` | `NOT_IMPROVED` |
+| **`V2-02 Freeze`** | `freeze: null -> 10` | `50.05` | `42.82` | `44.39` | `26.43` | `NOT_IMPROVED` |
+| **`V2-03 H1`** | Clean train data expansion | `—` | `—` | `—` | `—` | `DATA_PREPARATION_BLOCKED` *(chưa train)* |
+| **`V2-04 H2`** | Class weighting (`H2`) | `62.12` | `41.36` | `48.47` | `28.49` | `MIXED_UNCERTAIN` *(chưa promotion)* |
+
+![DEV44 model comparison](docs/assets/plots/dev44_model_comparison.png)
+
+- `V2-01 Mosaic` và `V2-02 Freeze` đều **không cải thiện tổng mAP** trên `DEV44` so với `Pilot C`.
+- `V2-04 H2` tăng Precision (`53.48% -> 62.12%`) và tăng nhẹ `mAP50` (`+0.82` điểm %) / `mAP50–95` (`+0.86` điểm %), **nhưng làm giảm Recall từ `44.11%` xuống `41.36%` (`-2.75` điểm %)**; chưa đủ bằng chứng cho thấy vượt trội ổn định hơn `Pilot C`.
+
+### 3. Per-Class AP50 Comparison
+
+So sánh AP50 đầy đủ cả **5 class** trên `DEV44` (`44` ảnh, `677` ground-truth bbox) giữa `Pilot C` và `V2-04`:
+
+| Class | GT Instances | Pilot C AP50 (%) | V2-04 AP50 (%) | Delta H2 − Pilot C (pp) |
+|---|---:|---:|---:|---:|
+| `motorcycle` | `300` | `77.50` | `77.29` | `-0.21` |
+| `rider_helmet` | `260` | `63.01` | `60.93` | `-2.07` |
+| `rider_no_helmet` | `40` | `41.49` | `41.06` | `-0.43` |
+| `pillion_no_helmet` | `22` | `38.43` | `41.88` | `+3.45` |
+| `pillion_helmet` | `55` | `17.80` | `21.17` | `+3.37` |
+
+![Per-class AP50 comparison](docs/assets/plots/per_class_ap50_comparison.png)
+
+*(Hai class thiểu số `pillion_helmet` và `pillion_no_helmet` tăng trên `DEV44`, trong khi `rider_helmet`, `rider_no_helmet` và `motorcycle` giảm nhẹ.)*
+
+### 4. Bootstrap Uncertainty
+
+Đánh giá độ bất định bằng **2.000 paired bootstrap replicates** theo ảnh trên `44` ảnh `DEV44` (hai mô hình `V2-04` và `Pilot C` dùng cùng chỉ số ảnh trong từng lần lấy mẫu, `seed=20261129`; đây là kiểm tra độ ổn định trên validation set, **không phải** kiểm định independent test):
+
+| Metric | Pilot C | V2-04 H2 | Delta (H2 − Pilot C) | Khoảng bất định 95% | Tỉ lệ replicate > 0 |
+|---|---:|---:|---:|---|---:|
+| **`mAP50`** | `47.65%` | `48.47%` | **`+0.82 pp`** | **`[-0.69, +2.85] pp`** | `82.75%` |
+| **`mAP50–95`** | `27.62%` | `28.49%` | **`+0.86 pp`** | **`[-0.28, +2.19] pp`** | `92.70%` |
+| *`Precision` (tham khảo)* | `53.48%` | `62.12%` | `+8.64 pp` | `[-12.87, +23.62] pp` | `82.90%` |
+| *`Recall` (tham khảo)* | `44.11%` | `41.36%` | `-2.75 pp` | `[-7.13, +9.13] pp` | `32.65%` |
+
+![V2-04 bootstrap uncertainty](docs/assets/plots/v2_04_bootstrap_95ci.png)
+
+- **Both intervals include zero; improvement is not established as stable.** Kết luận thống kê của `V2-04` là **`MIXED_UNCERTAIN`**.
+
+### 5. Research Limitations
+
+1. **`DEV44` không phải tập test độc lập:** Mọi so sánh `V1` vs `V2` ở trên đều trên validation set nội bộ `44` ảnh / `677` bbox; trạng thái kiểm định nguồn độc lập toàn cục vẫn là **`FINAL_TEST_PENDING`**.
+2. **Chưa có thử nghiệm V2 nào được promotion:** `V2-01` và `V2-02` không cải thiện tổng mAP; `V2-03 H1` đang dừng ở **`DATA_PREPARATION_BLOCKED`** (chưa train); `V2-04` cho kết quả **`MIXED_UNCERTAIN`** (giảm Recall `44.11% -> 41.36%`, suy giảm nhẹ ở các lớp `rider_*`/`motorcycle`, khoảng bất định 95% chứa `0`) nên **chưa được promotion**.
+3. **Vấn đề overfitting và generalization chưa được giải quyết:** Khoảng cách hiệu năng giữa `TRAIN179` (`81.58%` mAP50) và `DEV44` (`47.65%` mAP50) vẫn còn lớn và chưa có bằng chứng chứng minh cải thiện generalization độc lập.
+4. **Cấu hình mặc định không thay đổi:** Mô hình mặc định demo vẫn là **`V25`** và checkpoint nghiên cứu `EXP4` đã công bố vẫn là **`PILOT_C`**.
+
+---
+
 ## 12. Dataset, Nguồn dữ liệu & License
 
 - Toàn bộ dữ liệu ảnh/nhãn/video **không** được commit lên repo này vì chứa dữ liệu nội bộ chưa cấp quyền công khai và `31` ảnh stock/watermark trong lô Provisional Holdout.
