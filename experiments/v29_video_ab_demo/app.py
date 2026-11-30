@@ -6,23 +6,29 @@ from runtime import ROOT,DEFAULT_MODEL,MODEL_PATHS,SELECTABLE_MODELS,COMPARE_MOD
 from engine import process_video,info
 import streamlit as st
 from palette import legend_html
+import demo_ui
 
 OUT=ROOT/'reports/v29_video_ab_demo'
-st.set_page_config(page_title='Helmet video · V25 / EXP2 / EXP3 / PILOT_C',layout='wide')
-st.title('Nhận diện mũ bảo hiểm — DEMO EXPERIMENTAL')
-st.caption('V25 mặc định · cùng imgsz=640, conf=0.25, IoU=0.70, FP32 · PILOT_C là mô hình nghiên cứu EXP4 (FINAL_TEST_PENDING) · confidence không phải accuracy.')
-st.markdown(legend_html(),unsafe_allow_html=True)
-st.caption('Màu theo class raw: không xác nhận class đúng. Người recovery màu xám; TRACK_MEMORY nét đứt. UNKNOWN/REVIEW thể hiện bằng chữ, không đổi màu class. Video đã xuất trước cập nhật giữ nguyên màu cũ.')
-st.warning('Dữ liệu phát triển, không phải test độc lập. Bbox và vai trò là dự đoán; UNKNOWN/REVIEW không phải vi phạm đã xác minh.')
+st.set_page_config(page_title='Helmet video · V25 / EXP2 / EXP3 / PILOT_C',page_icon='🛵',layout='wide',initial_sidebar_state='expanded')
+st.html(demo_ui.theme_css())
+device_label=lambda x:'CUDA GPU 0' if x=='0' else 'CPU (chậm)'
+# Sidebar: same widgets, same order and arguments; only section headings were added.
+st.sidebar.html(demo_ui.sidebar_brand())
+st.sidebar.html(demo_ui.section('Cấu hình nhận diện','tune'))
 model=st.sidebar.selectbox('Model',list(SELECTABLE_MODELS),index=SELECTABLE_MODELS.index(DEFAULT_MODEL),format_func=format_model_label)
 if model=='PILOT_C':
  st.sidebar.info('Đang chọn PILOT_C — EXP4 Final Research (FINAL_TEST_PENDING). V25 vẫn là mô hình mặc định.')
 compare=st.sidebar.checkbox('So sánh cả ba model trên cùng frame (V25 / EXP2 / EXP3)',value=False,help='Giữ nguyên so sánh 3 model nền V25 / EXP2 / EXP3 trên tab video; không tự động gộp PILOT_C.')
-device=st.sidebar.selectbox('Thiết bị',['0','cpu'],format_func=lambda x:'CUDA GPU 0' if x=='0' else 'CPU (chậm)')
+device=st.sidebar.selectbox('Thiết bị',['0','cpu'],format_func=device_label)
+st.sidebar.html(demo_ui.section('Tùy chọn video','movie'))
 stride=st.sidebar.number_input('Phân tích mỗi N frame',min_value=1,max_value=60,value=1)
 limit=st.sidebar.number_input('Giới hạn frame (0 = toàn bộ video)',min_value=0,max_value=100000,value=300,step=30)
 st.sidebar.caption('Frame bỏ qua giữ ảnh gốc + NOT ANALYZED, không điền bbox. MP4 giữ timestamp và kích thước nguồn, không âm thanh. Tracking ID chỉ là tạm thời.')
-image_tab,video_tab=st.tabs(['Nhận diện ảnh','Nhận diện video'])
+st.sidebar.html(demo_ui.section('Chú giải màu bbox','palette')+legend_html())
+st.sidebar.caption('Màu theo class raw: không xác nhận class đúng. Người recovery màu xám; TRACK_MEMORY nét đứt. UNKNOWN/REVIEW thể hiện bằng chữ, không đổi màu class. Video đã xuất trước cập nhật giữ nguyên màu cũ.')
+st.html(demo_ui.hero(format_model_label(model),device_label(device),device=='0'))
+st.html(demo_ui.steps())
+image_tab,video_tab=st.tabs([':material/image: Nhận diện ảnh',':material/movie: Nhận diện video'])
 with image_tab:
  from image_demo import show_image_tab
  show_image_tab(model,device)
@@ -85,4 +91,5 @@ with video_tab:
    flags=pd.read_csv(folder/'FAILURE_CASES.csv');st.dataframe(flags,hide_index=True)
    st.download_button('Tải cờ kiểm tra CSV',(folder/'FAILURE_CASES.csv').read_bytes(),'FAILURE_CASES.csv','text/csv')
   st.download_button('Tải cấu hình và kết quả',json.dumps(report,ensure_ascii=False,indent=2),'SUMMARY.json','application/json')
+st.html(demo_ui.footer())
 

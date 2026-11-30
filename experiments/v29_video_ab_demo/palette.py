@@ -12,5 +12,5 @@ def class_bgr(label):
     return tuple(reversed(CLASS_RGB.get(label, RECOVERY_RGB)))
 
 def legend_html():
-    chips = ''.join(f'<span style="color:rgb{rgb};background:#122033;padding:5px 9px;border-radius:4px">{name}</span>' for name,rgb in CLASS_RGB.items())
-    return '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">'+chips+'</div>'
+    chips = ''.join(f'<span class="legend-chip" style="--c:rgb{rgb}"><i></i>{name}</span>' for name,rgb in CLASS_RGB.items())
+    return '<div class="legend-row">'+chips+'</div>'

@@ -1,0 +1,26 @@
+# Giao diện cho demo Streamlit V29 (chỉ ảnh hưởng hiển thị, không đổi model/pipeline).
+# Streamlit đọc file này khi chạy từ thư mục gốc repo (RUN_DEMO.ps1 đã làm vậy).
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#F4F6FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+borderColor = "#DCE3EC"
+linkColor = "#2563EB"
+# Font hỗ trợ tiếng Việt; khi không có mạng Streamlit tự dùng font Source Sans có sẵn.
+font = "Be Vietnam Pro:https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+baseFontSize = 15
+baseRadius = "10px"
+buttonRadius = "10px"
+showWidgetBorder = true
+showSidebarBorder = true
+headingFontSizes = ["2rem", "1.5rem", "1.15rem", "1.05rem", "1rem", "0.9rem"]
+headingFontWeights = [700, 700, 650, 600, 600, 600]
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6FA"
+
+[client]
+toolbarMode = "viewer"
